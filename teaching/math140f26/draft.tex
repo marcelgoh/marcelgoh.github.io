@@ -5637,29 +5637,21 @@ from earlier, making sure that you get $m=2$ and $b=-1$ as output.
 In general, oblique asymptotes arise when $f$ is a rational function where the degree of the numerator
 is one more than the degree of the denominator. However, they can also arise from roots of polynomials.
 The final example of this section presents such a case. Consider
-$$f(x) = \sqrt{2x^2-4x} - 2.$$
+$$f(x) = \sqrt{2x^2-4x} .$$
 To see if it has an oblique asymptote at infinity, we compute the limit
 $$
 \lim_{x\to\infty} {f(x)\over x}
-= \lim_{x\to\infty} {\sqrt{2x^2-4x} - 2\over x}
-= \lim_{x\to\infty} {\sqrt{2x^2-4x}\over x} - \lim_{x\to\infty} {2\over x}
-$$
-The second limit in the difference
-simply goes to $0$, and for all $x>0$ we have $x=\sqrt{x^2}$, so we see that
-$$
-\lim_{x\to\infty} {f(x)\over x}
+= \lim_{x\to\infty} {\sqrt{2x^2-4x} \over x}
 = \lim_{x\to\infty} {\sqrt{2x^2-4x}\over \sqrt{x^2} }
-= \lim_{x\to\infty} \sqrt{2x^2-4x\over x^2}
-= \lim_{x\to\infty} \sqrt{2-{4\over x}}
 = \sqrt 2.
 $$
 (Here we used the fact that $x = \sqrt{x^2}$ for all $x>0$.)
 This means that the oblique asymptote of $f$ at infinity---if it exists!---has a slope of $\sqrt 2$.
 Likewise, we have
 $$\eqalign{
-\lim_{x\to-\infty} {\sqrt{2x^2-4x} - 2\over x}
+\lim_{x\to-\infty} {f(x)\over x}
+\lim_{x\to-\infty} {\sqrt{2x^2-4x} \over x}
 = \lim_{x\to-\infty} {\sqrt{2x^2-4x}\over -\sqrt{x^2} }
-= \lim_{x\to-\infty} -\sqrt{2-{4\over x}}
 = -\sqrt 2 ,
 }$$
 so if $f$ has an oblique asymptote of $f$ at negative infinity, then it must have a slope of $-\sqrt 2$.
@@ -5669,31 +5661,40 @@ for all $x<0$ we have $x = -\sqrt{x^2}$.)
 Let us find the equations of these asymptotes. For the one at infinity, we let
 $$\eqalign{
 b &= \lim_{x\to \infty} \Bigl( f(x) - \sqrt 2 x\Bigr)  \cr
-&= \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} -2 - \sqrt 2 x\Bigr) \cr
-&= -2 + \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} - \sqrt 2 x\Bigr).\cr
+&= \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} - \sqrt 2 x\Bigr) \cr
+&= \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} - \sqrt 2 x\Bigr).\cr
 }$$
 Multiplying the right-hand side by its conjugate gives us
 $$\eqalign{
-b &= -2 + \lim_{x\to \infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} + \sqrt 2 x} \cr
-&= -2 + \lim_{x\to \infty} {-4 \over \sqrt{2x^2 - 4x}/\sqrt{x^2} + \sqrt 2 } \cr
-&= -2 - {4\over 2\sqrt 2} \cr
-&= - 2 -\sqrt 2,\cr
+b &= \lim_{x\to \infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} + \sqrt 2 x} \cr
+&= \lim_{x\to \infty} {-4 \over \sqrt{2x^2 - 4x}/\sqrt{x^2} + \sqrt 2 } \cr
+&= - {4\over 2\sqrt 2} \cr
+&= -\sqrt 2,\cr
 }$$
 which is a finite number so we deduce that the oblique asymptote to $f$ at infinity is the line
-$$y=\sqrt 2 x - 2 - \sqrt 2.$$
+$$y=\sqrt 2 x - \sqrt 2.$$
 Repeating this process for the oblique asymptote at $-\infty$ (with $m=-\sqrt 2$ and $x=-\sqrt{x^2}$ this
 time), we have
 $$\eqalign{
 b
-&= \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} -2 + \sqrt 2 x\Bigr) \cr
-&= -2 + \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} + \sqrt 2 x\Bigr){\sqrt{2x^2 - 4x} - \sqrt 2 x
+&= \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} + \sqrt 2 x\Bigr) \cr
+&= \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} + \sqrt 2 x\Bigr){\sqrt{2x^2 - 4x} - \sqrt 2 x
 \over \sqrt{2x^2 - 4x} - \sqrt 2 x} \cr
-&= -2 + \lim_{x\to -\infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} - \sqrt 2 x} \cr
-&= -2 - {4\over -\sqrt 2 -\sqrt 2} \cr
-&= - 2 +\sqrt 2.\cr
+&=  \lim_{x\to -\infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} - \sqrt 2 x} \cr
+&=  {-4\over -\sqrt 2 -\sqrt 2} \cr
+&= \sqrt 2.\cr
 }$$
 Hence the oblique asymptote to $f$ at $-\infty$ is the line
-$$y= -\sqrt 2 x - 2 + \sqrt 2.$$
+$$y= -\sqrt 2 x + \sqrt 2.$$
+
+Finally, note that all steps of Algorithm~O are necessary to carry out before jumping to the conclusion
+that $f$ has an oblique asymptote.
+In other words, it is possible for $f(x)/x \to m$ for some $m\ne 0$
+as $x\to \infty$, but for $f$ not to have an oblique
+asymptote (i.e., for step~O3 of Algorithm~O to fail). One example is $f(x) = x + \ln x$; the details
+of this example are left to you.
+
+\bye
 
 \medskip\boldlabel The exponential of a reciprocal.
 Let us finish off this section by sketching
