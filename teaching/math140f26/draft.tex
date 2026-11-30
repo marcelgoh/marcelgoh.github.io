@@ -30,6 +30,7 @@
 \def\arcsch{\op{\rm arcsch}}
 \def\arsech{\op{\rm arsech}}
 \def\arcoth{\op{\rm arcoth}}
+\def\d{\,d}
 
 \maketitle{MATH 140 Fall 2026}{notes by}{Marcel Goh}{}
 
@@ -1698,9 +1699,8 @@ $$f'(x) = 6x^2 - 1.$$
 
 \proof We simply compute
 $$\eqalign{
-f'(x) &= \lim_{h\to 0} {f(x+h) - f(x)\over h} \cr
+f'(x)
 &= \lim_{h\to 0} {2(x+h)^3 - (x+h) - (2x^3 -x)\over h} \cr
-&= \lim_{h\to 0} {2(x^3 + 3x^2h + 3xh^2 + h^3) - x -h - 2x^3 + x\over h} \cr
 &= \lim_{h\to 0} {2x^3 + 6x^2h + 6xh^2 + 2h^3 -h - 2x^3 \over h} \cr
 &= \lim_{h\to 0} {6x^2h + 6xh^2 + 2h^3 -h \over h} \cr
 &= \lim_{h\to 0} (6x^2 + 6xh + 2h^2 -1) \cr
@@ -1946,6 +1946,7 @@ $$f'(x) = \lim_{h\to 0} {f(x+h) - f(x)\over h} = \lim_{h\to 0} {c-c\over h} = 0.
 Next, we record the sum, difference, and constant multiple
 rules for differentiation, which follow directly from the corresponding limit laws.
 
+\edef\thmsumdiffderiv{\the\thmcount}
 \parenproclaim Theorem {\advthm} (Sum, difference, and constant multiple rules).
 Suppose that $f$ and $g$ are both differentiable at some number $x$. Then
 the function $f+g$ and $f-g$ are also differentiable at $x$,
@@ -3731,7 +3732,7 @@ the analogous trigonometric identities.
 \item{vi)} $\cosh(x+y) = \cosh x\cosh y + \sinh x \sinh y$ for all $x$ and $y$.
 \smallskip
 
-\proof Identities (i) and (ii) are easy to verify and left as an exercise. We prove (iii) in the same way
+\proof Identities (i) and (ii) are easy to verify and hence left as an exercise. We prove (iii) in the same way
 that we ``proved''~\refeq{\eqpythagoras} with calculus, only this time the argument isn't circular.
 Without using identity (iii), we know that $\sinh' = \cosh$ and $\cosh' = \sinh$, so by the chain rule
 we have
@@ -4372,6 +4373,7 @@ This tells us that $f(x) - f(a) = 0$. Hence $f(x) = f(a)$.\slug
 As a corollary, two functions with the same derivative have the same
 shape; if they are not identical, then they must differ by exactly a constant.
 
+\edef\corderivsequal{\the\thmcount}
 \proclaim Corollary \advthm. Let $f$ and $g$ be continuous on $[a,b]$ and differentiable on $(a,b)$.
 If $f' = g'$, then there is a constant $c$ such that
 $$f(x) = g(x) + c$$
@@ -5523,84 +5525,8 @@ $$
 $$
 With this data you should be able to draw a faithful sketch of the graph of $f$.
 
-\bye
-
-\medskip\boldlabel\datestamp{30}{xi} The exponential of a reciprocal.
-The next function we shall consider is
-$$f(x) = e^{1/x}.$$
-Since $1/x$ is not defined when $x=0$, the function $f$ is undefined at $x=0$, but all other
-values of $x$ produce a number, so the domain of $f$ is $(-\infty, 0)\cup (0,\infty)$.
-There is no $y$-intercept of $f$, and it's also easy to see that there is no $x$-intercept of
-$f$, since $e^{1/x}$ is never $0$.
-
-The function $f$ does not have any easy symmetries (it's neither even, odd, nor periodic). What we
-do note is that when $x$ is a very large negative number, $1/x$ is a number just slightly below $0$, so
-$e^{1/x}$ is just slightly less than $1$. As we take $x\to -\infty$, the value of $e^{1/x} \to 1$,
-so the line $y=1$ is a horizontal asymptote. Likewise, when $x$ is very large, $1/x$ is just above $0$,
-and thus $e^{1/x}$ is slightly greater than $1$. As $x\to \infty$, the value of $e^{1/x}\to 1$ again, so
-$f$ has just one horizontal asymptote $y=1$.
-
-To see if there are any vertical asymptotes, we should check the behaviour of $f$ near $0$ (where we
-already established that $f$ is undefined). When $x$ is a very small negative number,
-the fraction $1/x$ is a very large negative
-number, and $e^{1/x}$ is a very small positive number. So $\lim_{x\to 0^-} e^{1/x} = 0$. No reason to suspect
-$x=0$ is a vertical asymptote at this stage. But now let us check $\lim_{x\to 0} e^{1/x}$. When
-$x$ is a very small positive number, $1/x$ is a very large positive number, and $e^{1/x}$ is again a very large
-positive number. So $\lim_{x\to 0^+} = \infty$, and we see that $x=0$ is a vertical asymptote after all.
-
-Now to analyse the shape of $f$, let us take its first and second derivatives. We have
-$$f'(x) = e^{1/x} \cdot {-1\over x^2} = -{e^{1/x}\over x^2}$$
-and
-$$f''(x) = -{x^2 (-e^{1/x}/x^2) - (e^{1/x}) (2x)\over x^4}
-= {2xe^{1/x} + e^{1/x} \over x^4} = {e^{1/x}(2x+1)\over x^4}.$$
-Neither $f'$ nor $f''$ exist at $x=0$, which is fair since $f$ does not exist there either.
-We see that $f'(x) = 0$ has no solutions, since $e^{1/x}$ is never $0$. So the only critical point of
-$f$ is $0$, where $f'$ does not exist. It is possible for the sign of $f'$ to change here, but we find
-out that it does not, since $e^{1/x}$ and $x^2$ are both always positive, so $f'(x) < 0$ for all $x\ne 0$.
-In other words, $f$ is decreasing wherever it is defined, and there are no local maximum or minimum.
-
-What about the concavity of $f$? Well, we have $f''(x) = 0$ if and only if $e^{1/x}(2x+1) = 0$.
-Since $e^{1/x}$ is never $0$, the only solution to $f''(x) = 0$ is $x=-1/2$. So the point
-$(1/2, e^2)$ is a possible inflection point of $f$. When $x<-1/2$, the factor $2x+1$ is negative, so
-$$f''(x) = {e^{1/x} (2x-1) \over x^4}$$
-is negative. On the other hand, when $x>1/2$, the factor $2x+1$ is positive, so $f''(x) >0$. This shows
-that $f$ is concave downward on $(-\infty, -1/2)$ and concave upward on $(-1/2, 0)\cup (0,\infty)$.
-Remember to exclude $0$ from the domain of $f$!
-
-We now have all the information we need to sketch the graph of $f$.
-Draw a dashed horizontal line at $y=1$ and a dashed vertical line at $x=0$. These are the horizontal
-and vertical asymptotes. For very large negative $x$, the graph of $f$ is slightly below the line $y=1$, and
-$f(x)\to 1$ as $x\to-\infty$, so draw that leftmost section of the graph. Likewise, for very large positive
-$x$, the graph of $f$ is slightly above the line $y=1$, and $f(x)\to 1$ as $x\to \infty$, so draw that bit
-to the right-hand side of the graph. For the vertical asymptote, we only have $x\to \infty$ as $x\to 0^+$,
-so draw that part immediately to the right of the vertical line $y=0$. On the left of this line, we
-actually have $f(x)\to 0$ as $x\to 0^-$, so draw a circle at the point $(0,0)$, indicating that $f$
-is not actually defined here.
-The only point we computed that actually lies on the graph of $f$ was $(-1/2, 1/e^2)$. Draw that point,
-remembering that $e$ is between $2$ and $3$ so $1/e^2$ is fairly close to $0$
-(it is roughly $0.14$, but without access to a calculator you wouldn't know that).
-
-Finally, the information from the first and second derivatives
-is summarised in the chart below, and using these facts
-you can finish off your sketch.
-$$
-\vbox{\ninepoint
-\tabskip=2em plus.2em minus .2em
-\halign{
-\hfil $#$ \hfil & \hfil#\hfil & \hfil # \hfil  & \hfil#\hfil\cr
-\hbox{region} & sign of $f'$  & sign of $f''$ & shape of $f$ \cr
-\noalign{\medskip}
-\noalign{\hrule}
-\noalign{\medskip}
-(-\infty, -1/2) & $-$ & $-$ & \epsfbox{decrdown.ps} \cr
-\noalign{\smallskip}
-(-1/2,0)        & $-$ & $+$ & \epsfbox{decrup.ps} \cr
-\noalign{\smallskip}
-(0,\infty)      & $-$ & $+$ & \epsfbox{decrup.ps} \cr
-}}
-$$
-
-\medskip\boldlabel Oblique asymptotes. Recall that a function $f$ has a horizontal asymptote $y=b$ if we can
+\medskip\boldlabel\datestamp{30}{xi} Oblique asymptotes.
+Recall that a function $f$ has a horizontal asymptote $y=b$ if we can
 make the values of $f$ arbitrarily close to $L$ by making $x$ arbitrarily large (positive or negative).
 This means that as $x\to \infty$ or $x\to -\infty$, the graph of $f$ gets arbitrarily close to the line
 $y=b$. This same phenomenon can happen for a line that is not horizontal or vertical; that is, for a
@@ -5708,14 +5634,308 @@ To make sure you understand this procedure, run Algorithm~O by hand with the fun
 $$f(x) = {2x^2-x+1\over x}$$
 from earlier, making sure that you get $m=2$ and $b=-1$ as output.
 
+In general, oblique asymptotes arise when $f$ is a rational function where the degree of the numerator
+is one more than the degree of the denominator. However, they can also arise from roots of polynomials.
+The final example of this section presents such a case. Consider
+$$f(x) = \sqrt{2x^2-4x} - 2.$$
+To see if it has an oblique asymptote at infinity, we compute the limit
+$$
+\lim_{x\to\infty} {f(x)\over x}
+= \lim_{x\to\infty} {\sqrt{2x^2-4x} - 2\over x}
+= \lim_{x\to\infty} {\sqrt{2x^2-4x}\over x} - \lim_{x\to\infty} {2\over x}
+$$
+The second limit in the difference
+simply goes to $0$, and for all $x>0$ we have $x=\sqrt{x^2}$, so we see that
+$$
+\lim_{x\to\infty} {f(x)\over x}
+= \lim_{x\to\infty} {\sqrt{2x^2-4x}\over \sqrt{x^2} }
+= \lim_{x\to\infty} \sqrt{2x^2-4x\over x^2}
+= \lim_{x\to\infty} \sqrt{2-{4\over x}}
+= \sqrt 2.
+$$
+(Here we used the fact that $x = \sqrt{x^2}$ for all $x>0$.)
+This means that the oblique asymptote of $f$ at infinity---if it exists!---has a slope of $\sqrt 2$.
+Likewise, we have
+$$\eqalign{
+\lim_{x\to-\infty} {\sqrt{2x^2-4x} - 2\over x}
+= \lim_{x\to-\infty} {\sqrt{2x^2-4x}\over -\sqrt{x^2} }
+= \lim_{x\to-\infty} -\sqrt{2-{4\over x}}
+= -\sqrt 2 ,
+}$$
+so if $f$ has an oblique asymptote of $f$ at negative infinity, then it must have a slope of $-\sqrt 2$.
+(The computation as $x\to-\infty$ is almost the same as the one for $x\to\infty$, except that
+for all $x<0$ we have $x = -\sqrt{x^2}$.)
 
+Let us find the equations of these asymptotes. For the one at infinity, we let
+$$\eqalign{
+b &= \lim_{x\to \infty} \Bigl( f(x) - \sqrt 2 x\Bigr)  \cr
+&= \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} -2 - \sqrt 2 x\Bigr) \cr
+&= -2 + \lim_{x\to \infty} \Bigl( \sqrt{2x^2 - 4x} - \sqrt 2 x\Bigr).\cr
+}$$
+Multiplying the right-hand side by its conjugate gives us
+$$\eqalign{
+b &= -2 + \lim_{x\to \infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} + \sqrt 2 x} \cr
+&= -2 + \lim_{x\to \infty} {-4 \over \sqrt{2x^2 - 4x}/\sqrt{x^2} + \sqrt 2 } \cr
+&= -2 - {4\over 2\sqrt 2} \cr
+&= - 2 -\sqrt 2,\cr
+}$$
+which is a finite number so we deduce that the oblique asymptote to $f$ at infinity is the line
+$$y=\sqrt 2 x - 2 - \sqrt 2.$$
+Repeating this process for the oblique asymptote at $-\infty$ (with $m=-\sqrt 2$ and $x=-\sqrt{x^2}$ this
+time), we have
+$$\eqalign{
+b
+&= \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} -2 + \sqrt 2 x\Bigr) \cr
+&= -2 + \lim_{x\to -\infty} \Bigl( \sqrt{2x^2 - 4x} + \sqrt 2 x\Bigr){\sqrt{2x^2 - 4x} - \sqrt 2 x
+\over \sqrt{2x^2 - 4x} - \sqrt 2 x} \cr
+&= -2 + \lim_{x\to -\infty} {2x^2 - 4x - 2x^2 \over \sqrt{2x^2 - 4x} - \sqrt 2 x} \cr
+&= -2 - {4\over -\sqrt 2 -\sqrt 2} \cr
+&= - 2 +\sqrt 2.\cr
+}$$
+Hence the oblique asymptote to $f$ at $-\infty$ is the line
+$$y= -\sqrt 2 x - 2 + \sqrt 2.$$
 
+\medskip\boldlabel The exponential of a reciprocal.
+Let us finish off this section by sketching
+$$f(x) = e^{1/x}.$$
+Since $1/x$ is not defined when $x=0$, the function $f$ is undefined at $x=0$, but all other
+values of $x$ produce a number, so the domain of $f$ is $(-\infty, 0)\cup (0,\infty)$.
+There is no $y$-intercept of $f$, and it's also easy to see that there is no $x$-intercept of
+$f$, since $e^{1/x}$ is never $0$.
 
+The function $f$ does not have any easy symmetries (it's neither even, odd, nor periodic). What we
+do note is that when $x$ is a very large negative number, $1/x$ is a number just slightly below $0$, so
+$e^{1/x}$ is just slightly less than $1$. As we take $x\to -\infty$, the value of $e^{1/x} \to 1$,
+so the line $y=1$ is a horizontal asymptote. Likewise, when $x$ is very large, $1/x$ is just above $0$,
+and thus $e^{1/x}$ is slightly greater than $1$. As $x\to \infty$, the value of $e^{1/x}\to 1$ again, so
+$f$ has just one horizontal asymptote $y=1$.
 
+To see if there are any vertical asymptotes, we should check the behaviour of $f$ near $0$ (where we
+already established that $f$ is undefined). When $x$ is a very small negative number,
+the fraction $1/x$ is a very large negative
+number, and $e^{1/x}$ is a very small positive number. So $\lim_{x\to 0^-} e^{1/x} = 0$. No reason to suspect
+$x=0$ is a vertical asymptote at this stage. But now let us check $\lim_{x\to 0} e^{1/x}$. When
+$x$ is a very small positive number, $1/x$ is a very large positive number, and $e^{1/x}$ is again a very large
+positive number. So $\lim_{x\to 0^+} = \infty$, and we see that $x=0$ is a vertical asymptote after all.
 
+Now to analyse the shape of $f$, let us take its first and second derivatives. We have
+$$f'(x) = e^{1/x} \cdot {-1\over x^2} = -{e^{1/x}\over x^2}$$
+and
+$$f''(x) = -{x^2 (-e^{1/x}/x^2) - (e^{1/x}) (2x)\over x^4}
+= {2xe^{1/x} + e^{1/x} \over x^4} = {e^{1/x}(2x+1)\over x^4}.$$
+Neither $f'$ nor $f''$ exist at $x=0$, which is fair since $f$ does not exist there either.
+We see that $f'(x) = 0$ has no solutions, since $e^{1/x}$ is never $0$. So the only critical point of
+$f$ is $0$, where $f'$ does not exist. It is possible for the sign of $f'$ to change here, but we find
+out that it does not, since $e^{1/x}$ and $x^2$ are both always positive, so $f'(x) < 0$ for all $x\ne 0$.
+In other words, $f$ is decreasing wherever it is defined, and there are no local maximum or minimum.
 
+What about the concavity of $f$? Well, we have $f''(x) = 0$ if and only if $e^{1/x}(2x+1) = 0$.
+Since $e^{1/x}$ is never $0$, the only solution to $f''(x) = 0$ is $x=-1/2$. So the point
+$(1/2, e^2)$ is a possible inflection point of $f$. When $x<-1/2$, the factor $2x+1$ is negative, so
+$$f''(x) = {e^{1/x} (2x-1) \over x^4}$$
+is negative. On the other hand, when $x>1/2$, the factor $2x+1$ is positive, so $f''(x) >0$. This shows
+that $f$ is concave downward on $(-\infty, -1/2)$ and concave upward on $(-1/2, 0)\cup (0,\infty)$.
+Remember to exclude $0$ from the domain of $f$!
 
+We now have all the information we need to sketch the graph of $f$.
+Draw a dashed horizontal line at $y=1$ and a dashed vertical line at $x=0$. These are the horizontal
+and vertical asymptotes. For very large negative $x$, the graph of $f$ is slightly below the line $y=1$, and
+$f(x)\to 1$ as $x\to-\infty$, so draw that leftmost section of the graph. Likewise, for very large positive
+$x$, the graph of $f$ is slightly above the line $y=1$, and $f(x)\to 1$ as $x\to \infty$, so draw that bit
+to the right-hand side of the graph. For the vertical asymptote, we only have $x\to \infty$ as $x\to 0^+$,
+so draw that part immediately to the right of the vertical line $y=0$. On the left of this line, we
+actually have $f(x)\to 0$ as $x\to 0^-$, so draw a circle at the point $(0,0)$, indicating that $f$
+is not actually defined here.
+The only point we computed that actually lies on the graph of $f$ was $(-1/2, 1/e^2)$. Draw that point,
+remembering that $e$ is between $2$ and $3$ so $1/e^2$ is fairly close to $0$
+(it is roughly $0.14$, but without access to a calculator you wouldn't know that).
 
+Finally, the information from the first and second derivatives
+is summarised in the chart below, and using these facts
+you can finish off your sketch.
+$$
+\vbox{\ninepoint
+\tabskip=2em plus.2em minus .2em
+\halign{
+\hfil $#$ \hfil & \hfil#\hfil & \hfil # \hfil  & \hfil#\hfil\cr
+\hbox{region} & sign of $f'$  & sign of $f''$ & shape of $f$ \cr
+\noalign{\medskip}
+\noalign{\hrule}
+\noalign{\medskip}
+(-\infty, -1/2) & $-$ & $-$ & \epsfbox{decrdown.ps} \cr
+\noalign{\smallskip}
+(-1/2,0)        & $-$ & $+$ & \epsfbox{decrup.ps} \cr
+\noalign{\smallskip}
+(0,\infty)      & $-$ & $+$ & \epsfbox{decrup.ps} \cr
+}}
+$$
+
+\advsect Antiderivatives
+
+A couple of weeks ago, we observed, using the mean value theorem, that any two functions $f$ and $g$
+with $f'=g'$ must be the same function up to translation by a constant; that is, there is some constant
+$C$ such that $f(x) = g(x) + C$ for all $x$ (this was labelled Corollary~{\corderivsequal} above).
+Essentially, the entire current section relies on this statement.
+
+One use of Corollary~{\corderivsequal} is to show that two functions are equal. We already saw this multiple
+times in the course, but let us list a couple more examples here.
+It is possible
+prove the following inverse-trigonometric identities directly, but Corollary~{\corderivsequal} offers
+an easy shortcut.
+
+\edef\propinvtrigidentities{\the\thmcount}
+\proclaim Proposition \advthm. The following identities all hold.
+\medskip
+\item{i)} $\arcsin x = \pi/2 - \arccos x$ for all $-1\le x\le 1$.
+\smallskip
+\item{ii)} $\arcsec x = \pi/2 - \arccsc x$ for all $x$ in $(-\infty, -1]\cup [1,\infty)$.
+\smallskip
+\item{iii)} $\arctan x = \pi/2 - \arccot x$ for all $x$ in $\RR$.
+\medskip
+
+\proof We only prove (i), the other two proofs are extremely similar. (All three proofs are easy.)
+The derivative of $\arcsin x$ is $1/\sqrt{1-x^2}$, which is also the derivative of $\pi/2 - \arccos x$.
+By Corollary~{\corderivsequal}, there exists some constant $C$ such that
+$$\arcsin x = \pi/2 - \arccos x + C$$
+for all $x$ in $[-1,1]$. To see that we must have $C=0$, we observe that
+$$\pi/2 - \arccos 0 = \pi/2 - \pi/2 = 0 = \arcsin 0$$
+when $x=0$.\slug
+
+Let us now define the concept of an antiderivative.
+If $F'(x) = f(x)$, then
+we say that $F$ is an {\it antiderivative} of $f$.
+Geometrically, $F$ is a function whose slope at any given $x$ is $f(x)$.
+If we want to emphasise the fact that $F$ is just
+one possible antiderivative out of many, we might say that $F$ is a {\it particular} antiderivative of
+$F$. and we define the {\it general} antiderivative of a function $f$ to be the {\it family} of all
+particular antiderivatives.
+We denote the general antiderivative of $f$ by $\int f(x)\d x$; technically, this is a
+{\it set} of functions, not just one function. In set-builder notation, we have
+$$\int f(x)\d x = \bigl\{ \hbox{functions}\ F(x) : F'(x) = f(x)\ \hbox{for all}\ x\bigr\}.$$
+However, if we know one antiderivative, then we can characterise the general antiderivative
+in terms of that particular antiderivative.
+
+\edef\thmparticulargeneral{\the\thmcount}
+\proclaim Theorem \advthm. Let $f$ be a function defined on some domain. If $F$ is a particular
+antiderivative of $f$, then the general antiderivative of $f$ is
+$$\int f(x)\d x = \bigl\{ F(x)+C : C\in \RR\bigr\}.$$
+
+\proof Let $G$ be any antiderivative of $f$. Since $G' = f = F'$, by Corollary~{\corderivsequal} we
+see that there is some $C$ such that $G(x) = F(x) + C$ for all $x$ in the domain of $f$.
+Hence $G$ belongs to the set $\bigl\{ F(x)+C : C\in \RR\bigr\}$. Conversely, if $G$ is in this set,
+then
+$$G'(x) = {d\over dx} \bigl( F(x) + C\bigr) = F'(x) = f(x),$$
+so $G$ is an antiderivative of $f$. So $\bigl\{ F(x)+C : C\in \RR\bigr\}$ is exactly the
+set of antiderivatives of $f$.\slug
+
+The notation $\bigl\{ F(x)+C : C\in \RR\bigr\}$ is cumbersome to write over and over,
+so it is conventional to write
+$$\int f(x)\d x = F(x) + C$$
+instead,
+where one understands that the parameter $C$ on the right-hand side ranges over all real numbers, and
+hence gives rise to a family of functions.
+For example, the proof of part (i) of Proposition~{\propinvtrigidentities} made use of the fact that
+$$\int {1\over \sqrt{1-x^2}} = \arcsin x + C$$
+and
+$$\int {1\over \sqrt{1-x^2}} = -\arccos x + C$$
+where the two instances of $C$ are not necessarily the same number. And the crux of the proof
+was that the second $C$ is exactly $\pi/2$ greater than the first, namely that
+$\arcsin x$ and $-\arccos x$ differ by exactly $\pi/2$.
+
+To derive basic antiderivative formulas, we simply read derivative formulas ``backwards.'' For instance,
+since
+$${d\over dx} x^m = mx^{m-1}$$
+whenever $m \ne 0$, we see that
+$$\int mx^{m-1} \d x = x^m + C$$
+whenever $m\ne 0$. By dividing both sides by $m$, we see that $\int x^{m-1} = (1/m)x^m + C$ whenever $m\ne 0$.
+This formula is more commonly expressed by letting $n= m-1$. We have
+$$\int x^n \d x = {x^{n+1}\over n+1} + C,$$
+whenever $n\ne -1$. This formula even holds when $n=0$, since we have
+$$\int x^0\d x = \int 1\d x = {x^1\over 1} + C = x+C.$$
+(The derivative of $x$ is $1$.)
+
+What is the derivative of $x^n$ when $n=-1$? Well since
+$(d/dx) \ln|x| = 1/x$, we see that
+$$\int {1\over x}\d x = \ln|x| + C.$$
+Likewise, since $(d/dx) e^x = e^x$ and $(d/dx) b^x = (\ln b) b^x$ for all $b>0$, we have the antiderivative
+formulas
+$$\int e^x = e^x + C\qquad\hbox{and}\qquad \int b^x = {b^x\over \ln b} +C$$
+for all $b>0$.
+
+In addition, you should also commit the following antiderivative formulas to memory.
+
+\parenproclaim Theorem {\advthm} (Basic antiderivatives). We have
+\medskip
+\item{i)} $\displaystyle\int \sin x \d x = -\cos x +C$;
+\medskip
+\item{ii)} $\displaystyle\int \cos x \d x= \sin x +C$;
+\medskip
+\item{iii)} $\displaystyle\int \sec^2 x \d x = \tan x +C$;
+\medskip
+\item{iv)} $\displaystyle\int \sec x\tan x \d x = \sec x +C$;
+\medskip
+\item{v)} $\displaystyle \int {1\over\sqrt{1-x^2}} \d x = \arcsin x +C$;
+\medskip
+\item{vi)} $\displaystyle \int {1\over 1+x^2} \d x = \arctan x +C$;
+\medskip
+\item{vii)} $\displaystyle\int \sinh x \d x = \cosh x +C$; and
+\medskip
+\item{viii)} $\displaystyle\int \cosh x \d x= \sinh x +C$.
+\medskip
+
+With these basic antiderivatives in hand, we are almost equipped to find complicated antiderivatives such as
+\edef\eqcomplicatedantideriv{\the\eqcount}
+$$\int\biggl( 2\sec x\tan x - {3\over \sqrt{1-x^2}} + {e^x\over \ln 2} + \pi\root 5\of x\biggr)\d x.\adveq$$
+The missing piece is rule for sums, differences, and constant multiples of antiderivatives.
+
+\edef\thmsumdiffantideriv{\the\thmcount}
+\parenproclaim Theorem {\advthm} (Sums, differences, and multiples of antiderivatives).
+Suppose $F$ is a particular antiderivative of $f$ and $G$ is a particular antiderivative of $g$.
+Then
+\medskip
+\item{i)} $\displaystyle\int \bigl( f(x) + g(x)\bigr) \d x = F(x) + G(x) +C$;
+\medskip
+\item{ii)} $\displaystyle\int \bigl( f(x) - g(x)\bigr) \d x = F(x) - G(x) +C$; and
+\medskip
+\item{iii)} $\displaystyle\int cf(x) \d x = cf(x)  +C$ for any real number $c$.
+\medskip
+
+\proof All three identities follow from their respective identities for differentiation
+(Theorem~{\thmsumdiffderiv}). For instance, we have
+$${d\over dx} \bigl( F(x) + G(x)\bigr) = f(x) + g(x)$$
+by the sum rule for derivatives, so we see that $F(x) + G(x)$ is a particular antiderivative of
+$f(x) + g(x)$. The general antiderivative must then be $F(x)  + G(x) + C$ by Theorem~{\thmparticulargeneral}.
+This proves (i); identities (ii) and (iii) are proved similarly.\slug
+
+Using this theorem we can solve~\refeq{\eqcomplicatedantideriv} as follows:
+$$\eqalign{
+\int\biggl( &2\sec x\tan x - {3\over \sqrt{1-x^2}} + {e^x\over \ln 2} + \pi\root 5\of x\biggr)\d x \cr
+&= 2 \int \sec x\tan x \d x - 3\int {1\over \sqrt{1-x^2}}\d x + (\ln 2) \int e^x \d x
++ \pi \int x^{1/5} \d x \cr
+&= 2\sec x - 3\arcsin x + e^x \ln 2 + {5\pi \over 6} x^{6/5} + C \cr
+}$$
+
+\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
+$f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
+value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
+
+\proclaim Proposition \advthm. Suppose that
+$$ f'(x) = {2\over 1+x^2} $$
+and $f(1) = 0$. Then $f$ is given by the formula
+$$f(x) = 2\arctan x - {\pi\over 2}.$$
+
+\proof A particular antiderivative of $f'$ is $2\arctan x$, so
+$$ f(x) = 2\arctan x + C$$
+for some real number $C$. We solve for $C$ by using the fact that $f(1) = 0$. We have
+$$ 0 = f(1) = 2\arctan 1 + C = {2\pi\over 4} + C,$$
+so
+$$C = -{\pi\over 2},$$
+which proves the proposition.\slug
+
+The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
+As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
+$f'(x)$ in it, your proof should only be one or two sentences
+long.)
 
 
 \bye
