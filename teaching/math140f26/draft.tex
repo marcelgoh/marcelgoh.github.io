@@ -5694,9 +5694,8 @@ as $x\to \infty$, but for $f$ not to have an oblique
 asymptote (i.e., for step~O3 of Algorithm~O to fail). One example is $f(x) = x + \ln x$; the details
 of this example are left to you.
 
-\bye
 
-\medskip\boldlabel The exponential of a reciprocal.
+\medskip\boldlabel\datestamp{02}{xii} The exponential of a reciprocal.
 Let us finish off this section by sketching
 $$f(x) = e^{1/x}.$$
 Since $1/x$ is not defined when $x=0$, the function $f$ is undefined at $x=0$, but all other
@@ -5858,7 +5857,13 @@ $$\int x^0\d x = \int 1\d x = {x^1\over 1} + C = x+C.$$
 What is the derivative of $x^n$ when $n=-1$? Well since
 $(d/dx) \ln|x| = 1/x$, we see that
 $$\int {1\over x}\d x = \ln|x| + C.$$
-Likewise, since $(d/dx) e^x = e^x$ and $(d/dx) b^x = (\ln b) b^x$ for all $b>0$, we have the antiderivative
+In fact, because the domain of $\ln |x|$ is not connected (it excludes $0$), the ``constant'' $C$ here
+may actually be different for positive $x$ and negative $x$. For instance, the function
+$$f(x) = \cases{ \ln (-x) + 2, & if $x<0$; \cr \ln x -5, & if $x>0$\cr }$$
+has $f'(x) = 1/x$. (Graph this out to convince yourself of this if you find it to be a strange fact.)
+
+On an easier note,
+since $(d/dx) e^x = e^x$ and $(d/dx) b^x = (\ln b) b^x$ for all $b>0$, we have the antiderivative
 formulas
 $$\int e^x = e^x + C\qquad\hbox{and}\qquad \int b^x = {b^x\over \ln b} +C$$
 for all $b>0$.
@@ -5883,6 +5888,10 @@ In addition, you should also commit the following antiderivative formulas to mem
 \medskip
 \item{viii)} $\displaystyle\int \cosh x \d x= \sinh x +C$.
 \medskip
+
+In cases (iii) and (iv) above,
+since the domain of the antiderivative is not connected, the constant $C$ may differ
+on different connected components of the domain (just as in the case of $\int (1/x)\d x$).
 
 With these basic antiderivatives in hand, we are almost equipped to find complicated antiderivatives such as
 \edef\eqcomplicatedantideriv{\the\eqcount}
@@ -5916,6 +5925,67 @@ $$\eqalign{
 &= 2\sec x - 3\arcsin x + e^x \ln 2 + {5\pi \over 6} x^{6/5} + C \cr
 }$$
 
+\medskip\boldlabel Antiderivatives versus integrals. The notation $\int$ that we use for antiderivatives is
+the same long letter S introduced by Leibniz to denote integrals. Integrals are the subject of
+{\mc MATH} 141, not this present course, but it is worth going over some definitions to clear up possible
+confusion caused by the shared notation.
+Generally the {\it integral} of a function $f$ refers to the
+signed area between its graph and the $x$-axis. The term ``signed'' means we subtract the area that lies
+below the $x$-axis from area that lies above it.
+
+For simplicity, for the rest of this discussion suppose that $f$ is a function defined on an interval
+$[a,b]$. For any numbers $c,d$ in $[a,b]$ with $c<d$, we write
+$$\int_c^d f(x)\d x$$
+to denote the signed area between the graph of $f$ and the $x$-axis. This is called a {\it definite
+integral}, and it's simply a number.
+
+The {\it indefinite integral}, on the other hand, is a function $I_f$ defined by
+$$I_f(x) = \int_a^x f(x)\d x.$$
+Plug in any $x$ in $[a,b]$ and $I_f$ will spit out the signed area under the graph of $f$ between
+$a$ and $x$. This gives us a way of computing the definite integral from indefinite ones. If $c<d$ and
+both $c$ and $d$ are in $[a,b]$, then we have
+$$\int_c^d f(x)\d x = I_f(d) - I_f(c).$$
+
+So antiderivatives and integrals are not at all defined the same way, and yet astonishingly they are
+connected via a statement called the fundamental theorem of calculus.
+It crucially relies on the function $f$ being {\it continuous} on the interval $[a,b].$
+
+\parenproclaim Theorem {\advthm} (Fundamental theorem of calculus). If $f$ is a continuous function on
+an interval $[a,b]$, then the function $I_f$ on $[a,b]$ defined by
+$$I_f(x) = \int_a^x f(x)\d x$$
+is an antiderivative of $f$.
+
+\proof This will be presented in {\mc MATH} 141.\slug
+
+Hence if $f$ is continuous on $[a,b]$ and we know any particular antiderivative of $f$, then we know
+that there is a constant $C$ such that $I_f(x) = F(x) + C$ for all $x$ in $[a,b]$, yielding the formula
+$$\int_c^d f(x)\d x = I_f(d) - I_f(c) = F(d) + C - \bigl( F(c) + C\bigr) = F(d) - F(c)$$
+for definite integrals of $f$. This is the reason that we use the ``integral'' notation $\int f(x)\d x$
+for antiderivatives. {\sl
+When $f$ is continuous, the notions of integral and antiderivative all but coincide, in the sense that
+the indefinite integral
+$I_f$ is an antiderivative of $f$, and any antiderivative $F$ of $f$ can be used to calculate definite
+integrals of $f$.}
+
+Because of this deep connection between antiderivatives and indefinite integrals of continuous functions,
+some authors of calculus textbooks (including Stewart) make the unfortunate choice of {\it defining} the
+indefinite integral to be the antiderivative. (See the beginning of Section~5.4 in the textbook.)
+This causes confusion when students move on to higher math courses, since there are (noncontinuous)
+functions $f$ which have no antiderivative but
+such that the function $I_f$ (which your instructor and many other mathematicians would
+call the indefinite integral) exists. One beautiful example is known as Thomae's function or the
+Stars over Babylon; consult Wikipedia to see a picture of this function.
+In the other direction, there is a function called Volterra's
+function whose derivative, call it $f$, is such that the integral $I_f$ does not exist
+despite $f$ having an antiderivative---namely, Volterra's
+function itself.
+
+At the end of the day, mathematical notation and definitions are subject to disagreement. Take any two
+mathematicians and more likely than not you'll find some way in which their notations differ. What matters is
+that you clarify the conventions with the person with whom you're working or whose course you're taking.
+For the remainder of these notes, we will only speak of antiderivatives and not of indefinite integrals,
+to avoid the problem entirely.
+
 \medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
 $f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
 value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
@@ -5935,9 +6005,44 @@ which proves the proposition.\slug
 
 The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
 As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
-$f'(x)$ in it, your proof should only be one or two sentences
-long.)
+$f'(x)$ in it, your proof should only be one or two sentences long.)
 
+The problem of finding a particular antiderivative using a specific given value of the function is often
+called an {\it initial value problem}. Let's see another one.
+
+\proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
+$$ f'(x) = {5 - \sqrt x\over x}.$$
+and $f(e) = 5$. Then $f$ is given by the formula
+$$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
+
+\proof We rewrite
+$$f'(x) = {5\over x} + x^{-1/2},$$
+whose general antiderivative is
+$$ 5\ln|x| + 2\sqrt x + C.$$
+In the particular case of $f$, we solve for $C$ by noting that
+$$ 5 = f(e) = 5 + 2\sqrt e + C ,$$
+which reduces to $C=-2\sqrt e$ and proves the proposition.\slug
+
+\medskip\boldlabel Second antiderivatives. We define the general second antiderivative of a function $f$
+to be the set of all functions $F$ such that $F''= f$.
+(This has no nice agreed-upon notation---it is certainly {\it not} $\int\int f(x)\d x\d x$!)
+
+Let us try to work out the general second antiderivative of $f(x) = 6x$.
+It is easy to see that the first derivative of
+$F(x) = x^3$ is $F'(x) = 3x^2$, and hence its second derivative is $F''(x) = 6x$. Does this mean
+that the second antiderivative of $6x$ is $x^3$? Maybe add an arbitrary constant: $x^3 + C$?
+Well, not quite, but the real answer is not so complicated to figure out. The general (first) antiderivative
+of $6x$ is
+$$3x^2 + C,$$
+where $C$ can be any constant. Hence the general second antiderivative of $6x$ is the set of all functions
+whose derivative is of the form $3x^2+C$, namely the set
+$$\bigl\{ x^3 + Cx + D : C,D\in \RR\bigr\}.$$
+Here both $C$ and $D$ range over all possible real numbers.
+
+In general, just as taking the derivative annihilates constant terms, taking
+the second derivative of a function annihilates linear terms. Hence we know a particular second antiderivative
+$F$ of $f$, then the general second antiderivative of $f$ looks like $F(x) + Cx + D$, where $C$ and $D$
+are arbitrary real numbers.
 
 \bye
 
