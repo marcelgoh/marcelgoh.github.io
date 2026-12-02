@@ -76,6 +76,7 @@ the mean value theorem}{102}}
 \hbox to\hsize {\relax \unhcopy \strutbox \cont {\hskip10pt 12.\kern .5em Optimisation}{116}}
 \hbox to\hsize {\relax \unhcopy \strutbox \cont {\hskip10pt 13.\kern .5em Indeterminate forms}{125}}
 \hbox to\hsize {\relax \unhcopy \strutbox \cont {\hskip10pt 14.\kern .5em Sketching curves}{136}}
+\hbox to\hsize {\relax \unhcopy \strutbox \cont {\hskip10pt 15.\kern .5em Antiderivatives}{145}}
 
 \vfill\eject
 \begingroup\headline{\hfil}\footline{\hfil}
@@ -5838,9 +5839,11 @@ For example, the proof of part (i) of Proposition~{\propinvtrigidentities} made 
 $$\int {1\over \sqrt{1-x^2}} = \arcsin x + C$$
 and
 $$\int {1\over \sqrt{1-x^2}} = -\arccos x + C$$
-where the two instances of $C$ are not necessarily the same number. And the crux of the proof
-was that the second $C$ is exactly $\pi/2$ greater than the first, namely that
-$\arcsin x$ and $-\arccos x$ differ by exactly $\pi/2$.
+where the two instances of $C$ are not necessarily the same number. Indeed, the crux of the proof
+was showing that the second $C$ is exactly $\pi/2$ greater than the first.
+
+\bye
+
 
 To derive basic antiderivative formulas, we simply read derivative formulas ``backwards.'' For instance,
 since
@@ -5925,6 +5928,44 @@ $$\eqalign{
 &= 2\sec x - 3\arcsin x + e^x \ln 2 + {5\pi \over 6} x^{6/5} + C \cr
 }$$
 
+
+\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
+$f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
+value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
+
+\proclaim Proposition \advthm. Suppose that
+$$ f'(x) = {2\over 1+x^2} $$
+and $f(1) = 0$. Then $f$ is given by the formula
+$$f(x) = 2\arctan x - {\pi\over 2}.$$
+
+\proof A particular antiderivative of $f'$ is $2\arctan x$, so
+$$ f(x) = 2\arctan x + C$$
+for some real number $C$. We solve for $C$ by using the fact that $f(1) = 0$. We have
+$$ 0 = f(1) = 2\arctan 1 + C = {2\pi\over 4} + C,$$
+so
+$$C = -{\pi\over 2},$$
+which proves the proposition.\slug
+
+The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
+As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
+$f'(x)$ in it, your proof should only be one or two sentences long.)
+
+The problem of finding a particular antiderivative using a specific given value of the function is often
+called an {\it initial value problem}. Let's see another one.
+
+\proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
+$$ f'(x) = {5 - \sqrt x\over x}.$$
+and $f(e) = 5$. Then $f$ is given by the formula
+$$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
+
+\proof We rewrite
+$$f'(x) = {5\over x} + x^{-1/2},$$
+whose general antiderivative is
+$$ 5\ln|x| + 2\sqrt x + C.$$
+In the particular case of $f$, we solve for $C$ by noting that
+$$ 5 = f(e) = 5 + 2\sqrt e + C ,$$
+which reduces to $C=-2\sqrt e$ and proves the proposition.\slug
+
 \medskip\boldlabel Antiderivatives versus integrals. The notation $\int$ that we use for antiderivatives is
 the same long letter S introduced by Leibniz to denote integrals. Integrals are the subject of
 {\mc MATH} 141, not this present course, but it is worth going over some definitions to clear up possible
@@ -5985,43 +6026,6 @@ mathematicians and more likely than not you'll find some way in which their nota
 that you clarify the conventions with the person with whom you're working or whose course you're taking.
 For the remainder of these notes, we will only speak of antiderivatives and not of indefinite integrals,
 to avoid the problem entirely.
-
-\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
-$f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
-value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
-
-\proclaim Proposition \advthm. Suppose that
-$$ f'(x) = {2\over 1+x^2} $$
-and $f(1) = 0$. Then $f$ is given by the formula
-$$f(x) = 2\arctan x - {\pi\over 2}.$$
-
-\proof A particular antiderivative of $f'$ is $2\arctan x$, so
-$$ f(x) = 2\arctan x + C$$
-for some real number $C$. We solve for $C$ by using the fact that $f(1) = 0$. We have
-$$ 0 = f(1) = 2\arctan 1 + C = {2\pi\over 4} + C,$$
-so
-$$C = -{\pi\over 2},$$
-which proves the proposition.\slug
-
-The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
-As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
-$f'(x)$ in it, your proof should only be one or two sentences long.)
-
-The problem of finding a particular antiderivative using a specific given value of the function is often
-called an {\it initial value problem}. Let's see another one.
-
-\proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
-$$ f'(x) = {5 - \sqrt x\over x}.$$
-and $f(e) = 5$. Then $f$ is given by the formula
-$$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
-
-\proof We rewrite
-$$f'(x) = {5\over x} + x^{-1/2},$$
-whose general antiderivative is
-$$ 5\ln|x| + 2\sqrt x + C.$$
-In the particular case of $f$, we solve for $C$ by noting that
-$$ 5 = f(e) = 5 + 2\sqrt e + C ,$$
-which reduces to $C=-2\sqrt e$ and proves the proposition.\slug
 
 \medskip\boldlabel Second antiderivatives. We define the general second antiderivative of a function $f$
 to be the set of all functions $F$ such that $F''= f$.
