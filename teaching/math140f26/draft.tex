@@ -5842,9 +5842,7 @@ $$\int {1\over \sqrt{1-x^2}} = -\arccos x + C$$
 where the two instances of $C$ are not necessarily the same number. Indeed, the crux of the proof
 was showing that the second $C$ is exactly $\pi/2$ greater than the first.
 
-\bye
-
-
+\noindent\datestamp{03}{xii} \hskip\parindent
 To derive basic antiderivative formulas, we simply read derivative formulas ``backwards.'' For instance,
 since
 $${d\over dx} x^m = mx^{m-1}$$
@@ -5929,42 +5927,6 @@ $$\eqalign{
 }$$
 
 
-\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
-$f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
-value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
-
-\proclaim Proposition \advthm. Suppose that
-$$ f'(x) = {2\over 1+x^2} $$
-and $f(1) = 0$. Then $f$ is given by the formula
-$$f(x) = 2\arctan x - {\pi\over 2}.$$
-
-\proof A particular antiderivative of $f'$ is $2\arctan x$, so
-$$ f(x) = 2\arctan x + C$$
-for some real number $C$. We solve for $C$ by using the fact that $f(1) = 0$. We have
-$$ 0 = f(1) = 2\arctan 1 + C = {2\pi\over 4} + C,$$
-so
-$$C = -{\pi\over 2},$$
-which proves the proposition.\slug
-
-The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
-As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
-$f'(x)$ in it, your proof should only be one or two sentences long.)
-
-The problem of finding a particular antiderivative using a specific given value of the function is often
-called an {\it initial value problem}. Let's see another one.
-
-\proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
-$$ f'(x) = {5 - \sqrt x\over x}.$$
-and $f(e) = 5$. Then $f$ is given by the formula
-$$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
-
-\proof We rewrite
-$$f'(x) = {5\over x} + x^{-1/2},$$
-whose general antiderivative is
-$$ 5\ln|x| + 2\sqrt x + C.$$
-In the particular case of $f$, we solve for $C$ by noting that
-$$ 5 = f(e) = 5 + 2\sqrt e + C ,$$
-which reduces to $C=-2\sqrt e$ and proves the proposition.\slug
 
 \medskip\boldlabel Antiderivatives versus integrals. The notation $\int$ that we use for antiderivatives is
 the same long letter S introduced by Leibniz to denote integrals. Integrals are the subject of
@@ -5988,8 +5950,15 @@ both $c$ and $d$ are in $[a,b]$, then we have
 $$\int_c^d f(x)\d x = I_f(d) - I_f(c).$$
 
 So antiderivatives and integrals are not at all defined the same way, and yet astonishingly they are
-connected via a statement called the fundamental theorem of calculus.
-It crucially relies on the function $f$ being {\it continuous} on the interval $[a,b].$
+related.
+
+[This is as far as we got this class. How they are connected will be revealed at the beginning
+of next class.]
+
+\bye
+
+
+It crucially relies on the function $f$ being {\it continuous} on the interval $[a,b]$.
 
 \parenproclaim Theorem {\advthm} (Fundamental theorem of calculus). If $f$ is a continuous function on
 an interval $[a,b]$, then the function $I_f$ on $[a,b]$ defined by
@@ -6027,6 +5996,43 @@ that you clarify the conventions with the person with whom you're working or who
 For the remainder of these notes, we will only speak of antiderivatives and not of indefinite integrals,
 to avoid the problem entirely.
 
+\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
+$f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
+value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
+
+\proclaim Proposition \advthm. Suppose that
+$$ f'(x) = {2\over 1+x^2} $$
+and $f(1) = 0$. Then $f$ is given by the formula
+$$f(x) = 2\arctan x - {\pi\over 2}.$$
+
+\proof A particular antiderivative of $f'$ is $2\arctan x$, so
+$$ f(x) = 2\arctan x + C$$
+for some real number $C$. We solve for $C$ by using the fact that $f(1) = 0$. We have
+$$ 0 = f(1) = 2\arctan 1 + C = {2\pi\over 4} + C,$$
+so
+$$C = -{\pi\over 2},$$
+which proves the proposition.\slug
+
+The function $f(x) = 2\arctan x - \pi/2$ starring in the previous proposition has a root at $x=1$.
+As a bonus exercise, show that this is the only root of $f$. (If you use the formula for
+$f'(x)$ in it, your proof should only be one or two sentences long.)
+
+The problem of finding a particular antiderivative using a specific given value of the function is often
+called an {\it initial value problem}. Let's see another one.
+
+\proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
+$$ f'(x) = {5 - \sqrt x\over x}.$$
+and $f(e) = 5$. Then $f$ is given by the formula
+$$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
+
+\proof We rewrite
+$$f'(x) = {5\over x} + x^{-1/2},$$
+whose general antiderivative is
+$$ 5\ln|x| + 2\sqrt x + C.$$
+In the particular case of $f$, we solve for $C$ by noting that
+$$ 5 = f(e) = 5 + 2\sqrt e + C ,$$
+which reduces to $C=-2\sqrt e$ and proves the proposition.\slug
+
 \medskip\boldlabel Second antiderivatives. We define the general second antiderivative of a function $f$
 to be the set of all functions $F$ such that $F''= f$.
 (This has no nice agreed-upon notation---it is certainly {\it not} $\int\int f(x)\d x\d x$!)
@@ -6047,6 +6053,29 @@ In general, just as taking the derivative annihilates constant terms, taking
 the second derivative of a function annihilates linear terms. Hence we know a particular second antiderivative
 $F$ of $f$, then the general second antiderivative of $f$ looks like $F(x) + Cx + D$, where $C$ and $D$
 are arbitrary real numbers.
+
+\medskip\boldlabel Linear motion.
+One important physical application of this is the determination of an object's position, assuming
+we know the acceleration function, as well as the object's speed and position at particular times.
+For instance, the acceleration due to the earth's gravity is a constant:~roughly $9.8$ metres per second
+squared. This means that if we know an object's vertical velocity at some point and its position
+at some point, then we can describe it's entire trajectory (along the $y$-axis) precisely.
+
+Concretely, recall our example of a rock being thrown from Ha Ling Peak above the town of Canmore.
+In that example, we had set the object's initial velocity in the vertical direction to be zero.
+But suppose the rock was thrown with some upward initial velocity, say $5$ metres per second.
+In other words, at time $t=0$ we have $v(0) = 5$. The initial vertical position (or elevation)
+of the rock at time $t$ is $2407$ metres above sea level. Call this $s$, so we have $s(0) = 2407$.
+Since $a(t)$ is the constant $-9.8$, and we have $a(t) = v'(t) = s''(t)$, we see that
+$$v(t) = -9.8t + C$$
+for some number $C$, and so
+$$s(t) = -4.9t^2 + Ct + D$$
+for some other number $D$. We solve for $C$ by noting that
+$$ 5 = v(t) = -9.8\cdot 0 + C,$$
+so $C = 5$. And since $C$ is $5$ we can solve for $D$ by observing
+$$ 2407 = s(0) =  -4.9 \cdot 0^2 + 5 \cdot 0 + D,$$
+which tells us that $D=2407$. This means that the elevation function $s$ is given by the formula
+$$ s(t) = -4.9t^2 + 5t + 2407.$$
 
 \bye
 
