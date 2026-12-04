@@ -5926,8 +5926,6 @@ $$\eqalign{
 &= 2\sec x - 3\arcsin x + e^x \ln 2 + {5\pi \over 6} x^{6/5} + C \cr
 }$$
 
-
-
 \medskip\boldlabel Antiderivatives versus integrals. The notation $\int$ that we use for antiderivatives is
 the same long letter S introduced by Leibniz to denote integrals. Integrals are the subject of
 {\mc MATH} 141, not this present course, but it is worth going over some definitions to clear up possible
@@ -5949,15 +5947,9 @@ $a$ and $x$. This gives us a way of computing the definite integral from indefin
 both $c$ and $d$ are in $[a,b]$, then we have
 $$\int_c^d f(x)\d x = I_f(d) - I_f(c).$$
 
+\noindent\datestamp{04}{xii} \hskip\parindent
 So antiderivatives and integrals are not at all defined the same way, and yet astonishingly they are
-related.
-
-[This is as far as we got this class. How they are connected will be revealed at the beginning
-of next class.]
-
-\bye
-
-
+related, via a statement called the {\it fundamental theorem of calculus}.
 It crucially relies on the function $f$ being {\it continuous} on the interval $[a,b]$.
 
 \parenproclaim Theorem {\advthm} (Fundamental theorem of calculus). If $f$ is a continuous function on
@@ -5967,7 +5959,8 @@ is an antiderivative of $f$.
 
 \proof This will be presented in {\mc MATH} 141.\slug
 
-Hence if $f$ is continuous on $[a,b]$ and we know any particular antiderivative of $f$, then we know
+By this theorem,
+if $f$ is continuous on $[a,b]$ and we know any particular antiderivative of $f$, then we know
 that there is a constant $C$ such that $I_f(x) = F(x) + C$ for all $x$ in $[a,b]$, yielding the formula
 $$\int_c^d f(x)\d x = I_f(d) - I_f(c) = F(d) + C - \bigl( F(c) + C\bigr) = F(d) - F(c)$$
 for definite integrals of $f$. This is the reason that we use the ``integral'' notation $\int f(x)\d x$
@@ -5993,10 +5986,8 @@ function itself.
 At the end of the day, mathematical notation and definitions are subject to disagreement. Take any two
 mathematicians and more likely than not you'll find some way in which their notations differ. What matters is
 that you clarify the conventions with the person with whom you're working or whose course you're taking.
-For the remainder of these notes, we will only speak of antiderivatives and not of indefinite integrals,
-to avoid the problem entirely.
 
-\medskip\boldlabel Finding particular antiderivatives. We now know that knowing $f'(x)$ only specifies
+\medskip\boldlabel Finding particular antiderivatives. We saw earlier that knowing $f'(x)$ only specifies
 $f$ up to translation by an arbitrary constant $C$. But if we're given the derivative {\it and a certain
 value} of $f$, then we can figure out what $f$ is precisely. Here's an example.
 
@@ -6021,7 +6012,7 @@ The problem of finding a particular antiderivative using a specific given value 
 called an {\it initial value problem}. Let's see another one.
 
 \proclaim Proposition \advthm. Let $f$ be defined on the domain $(0,\infty)$. Suppose that
-$$ f'(x) = {5 - \sqrt x\over x}.$$
+$$ f'(x) = {5 + \sqrt x\over x}.$$
 and $f(e) = 5$. Then $f$ is given by the formula
 $$f(x) = 5\ln |x| + 2\sqrt x - 2\sqrt e.$$
 
